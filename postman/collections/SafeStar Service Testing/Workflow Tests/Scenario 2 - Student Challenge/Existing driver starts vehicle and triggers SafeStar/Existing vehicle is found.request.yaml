@@ -18,8 +18,13 @@ auth:
 scripts:
   - type: afterResponse
     code: |-
+      const qaWorkshopPackage = pm.require('@postvehicle-enterprise-team-08c4b1cd-263f-4331-9d7b-2ab61290/qa_workshop_package');
       pm.test("Status code is 200", function () {
           pm.response.to.have.status(200);
       });
+      qaWorkshopPackage.isValidVIN(pm.response.vehicle.vin)
     language: text/javascript
+    packages:
+      "@postvehicle-enterprise-team-08c4b1cd-263f-4331-9d7b-2ab61290/qa_workshop_package":
+        id: 019e8fdc-88d3-7348-9cd2-954706e5d615
 order: 2000
