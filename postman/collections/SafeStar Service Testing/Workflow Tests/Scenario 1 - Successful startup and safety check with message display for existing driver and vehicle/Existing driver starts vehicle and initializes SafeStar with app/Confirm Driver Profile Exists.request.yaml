@@ -17,9 +17,8 @@ auth:
     header: "{}"
 scripts:
   - type: afterResponse
-    code: >-
+    code: |-
       pm.variables.set("driverFirstName", pm.response.json().driver.firstName);
-
 
       pm.test("Driver profile response is properly formed", function () {
 
